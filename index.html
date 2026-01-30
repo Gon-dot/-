@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>情侣飞行棋（A 版）</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <button id="resetBtn" class="btn ghost">重置</button>
+
+    <div class="titleBox">
+      <div class="title">情侣飞行棋（A 版）</div>
+      <div class="sub">底图 + 热点（精准对齐）</div>
+    </div>
+
+    <button id="settingsBtn" class="btn ghost">设置</button>
+  </header>
+
+  <section class="statusbar">
+    <div class="statusLeft">
+      <div>当前回合：<b id="turnText">-</b></div>
+      <div>点数：<b id="rollText">-</b></div>
+    </div>
+    <div class="statusRight">
+      <div>男方跳过：<b id="skipMale">0</b></div>
+      <div>女方跳过：<b id="skipFemale">0</b></div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="boardCard">
+      <div id="boardShell" class="boardShell">
+        <img id="boardImg" class="boardImg" src="./assets/board.jpg" alt="board" />
+
+        <!-- 热点层（按百分比直接叠） -->
+        <div id="hotspots" class="hotspots" aria-label="hotspots"></div>
+
+        <!-- 棋子 -->
+        <div id="tokenMale" class="token male" title="男方">👨</div>
+        <div id="tokenFemale" class="token female" title="女方">👩</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="rollBtn" class="btn primary">
+        <span class="diceWrap">
+          <span id="diceCube" class="cube" aria-hidden="true">
+            <span class="face f1">•</span>
+            <span class="face f2">••</span>
+            <span class="face f3">•••</span>
+            <span class="face f4">••••</span>
+            <span class="face f5">•••••</span>
+            <span class="face f6">••••••</span>
+          </span>
+        </span>
+        摇骰子
+      </button>
+      <div class="hint">快捷键：空格摇骰子；设置里可开“对齐调试”</div>
+    </div>
+  </main>
+
+  <!-- 起手选择 -->
+  <div id="startModal" class="modal hidden">
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">选择先手</div>
+      </div>
+      <div class="modalBody">
+        <div class="row">
+          <button id="startMaleBtn" class="btn primary">男方先手</button>
+          <button id="startFemaleBtn" class="btn primary">女方先手</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 落点弹窗 -->
+  <div id="tileModal" class="modal hidden">
+    <div class="modalCard">
+      <div class="modalHead">
+        <div id="tileTitle" class="modalTitle">落点</div>
+        <button id="closeTileBtn" class="btn ghost">关闭</button>
+      </div>
+      <div id="tileBody" class="modalBody"></div>
+      <div class="modalActions">
+        <button id="jumpBtn" class="btn ghost hidden">飞跃</button>
+        <button id="replaceBtn" class="btn ghost">替换内容</button>
+        <button id="skipBtn" class="btn ghost">跳过</button>
+        <button id="doneBtn" class="btn primary">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置 -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modalCard">
+      <div class="modalHead">
+        <div class="modalTitle">设置</div>
+        <button id="closeSettingsBtn" class="btn ghost">关闭</button>
+      </div>
+      <div class="modalBody">
+        <label class="toggle">
+          <input id="debugToggle" type="checkbox" />
+          <span>对齐调试（显示格子边框与编号）</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <audio id="diceAudio" src="./assets/dice.mp3" preload="auto"></audio>
+
+  <script src="./tiles-data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
